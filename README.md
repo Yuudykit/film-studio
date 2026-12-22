@@ -4,7 +4,7 @@
 
 ## 效果演示（单卡 RTX 5080 16GB 实测）
 
-> 3 次端到端跑通 **30.38s 成片（960×544，含 FFmpeg `loudnorm`）** ｜ 资产质检首轮 **7/8 通过**、失败道具自动回滚 2 次后 **8/8 通过** ｜ 详见 [实测与 VLM 质检报告](docs/EVAL_REPORT.md) 与 [工程决策与排障笔记](docs/ENGINEERING_NOTES.md)。
+> 3 次端到端跑通 **30.38s 成片（960×544，含 FFmpeg `loudnorm`）** ｜ 资产质检首轮 **7/8 通过**、失败道具自动回滚 2 次后 **8/8 通过** ｜ **67 项单元测试（GitHub Actions CI）** ｜ 详见 [实测与 VLM 质检报告](docs/EVAL_REPORT.md) 与 [工程决策与排障笔记](docs/ENGINEERING_NOTES.md)。
 
 ![30.38s 成片动态预览](docs/showcase/demo_preview.gif)
 
