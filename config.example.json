@@ -1,0 +1,134 @@
+{
+  "server": {
+    "host": "127.0.0.1",
+    "port": 11438
+  },
+  "paths": {
+    "local_vlm_dir": "../local-vlm",
+    "comfy_portable_root": "../runtime/ComfyUI_windows_portable",
+    "ffmpeg_bin": "../runtime/ffmpeg/bin/ffmpeg.exe",
+    "ffprobe_bin": "../runtime/ffmpeg/bin/ffprobe.exe",
+    "projects_dir": "../data/projects",
+    "logs_dir": "../data/logs"
+  },
+  "vlm": {
+    "mode": "remote",
+    "active_preset": "remote_openai",
+    "base_url": "http://127.0.0.1:11435/v1",
+    "api_key": "local-vlm",
+    "model": "local-vlm",
+    "supports_vision": true,
+    "response_format_mode": "json_schema",
+    "enable_thinking": false,
+    "temperature": 0.55,
+    "short_film_direct_plan": true,
+    "max_direct_clip_sec": 10.0,
+    "enable_director_memory": true,
+    "enable_keyframe_qa": true,
+    "enable_tail_continuity": true,
+    "enable_clip_qa": true,
+    "enable_image_studio_qa": true,
+    "startup_timeout_sec": 90,
+    "vision_ctx_size": 16384,
+    "text_ctx_size": 8192,
+    "default_reasoning_budget": 256,
+    "presets": {
+      "local": {
+        "mode": "local",
+        "base_url": "http://127.0.0.1:11435/v1",
+        "api_key": "local-vlm",
+        "model": "local-vlm",
+        "supports_vision": true,
+        "response_format_mode": "json_schema",
+        "enable_thinking": false,
+        "reasoning_budget": 256,
+        "temperature": 0.55
+      },
+      "remote_openai": {
+        "mode": "remote",
+        "base_url": "https://api.openai.com/v1",
+        "api_key": "",
+        "api_key_env": "FILM_STUDIO_LLM_API_KEY",
+        "model": "gpt-4o",
+        "supports_vision": true,
+        "response_format_mode": "json_object",
+        "enable_thinking": false,
+        "temperature": 0.6,
+        "use_system_proxy": true
+      }
+    }
+  },
+  "comfyui": {
+    "base_url": "http://127.0.0.1:8188",
+    "startup_timeout_sec": 120
+  },
+  "image_gen": {
+    "unet_name": "Qwen\\qwen_image_2.1_turbo_int8_convrot.safetensors",
+    "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+    "vae_name": "qwen_image_2.1_vae_bf16.safetensors",
+    "consistency_lora_name": "Qwen-功能2.1\\Qwen2.1 一致性无偏移_GH_V1.0.safetensors",
+    "use_consistency_lora": false,
+    "consistency_lora_strength": 0.45,
+    "manual_sigmas": "1.0, 0.978453, 0.954180, 0.926626, 0.895080, 0.845148, 0.704534, 0.414568, 0.150000, 0",
+    "qa_pass_score": 7,
+    "max_asset_retries": 2,
+    "timeout_sec": 300
+  },
+  "backends": {
+    "image_routing": {
+      "character_t2i": "qwen21",
+      "character_ref": "qwen21",
+      "scene_t2i": "qwen21",
+      "keyframe_compose": "qwen21"
+    },
+    "video_default": "minimax_h3",
+    "image_presets": {
+      "qwen21": {
+        "type": "qwen21",
+        "unet_name": "Qwen\\qwen_image_2.1_turbo_int8_convrot.safetensors",
+        "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+        "vae_name": "qwen_image_2.1_vae_bf16.safetensors",
+        "consistency_lora_name": "Qwen-功能2.1\\Qwen2.1 一致性无偏移_GH_V1.0.safetensors",
+        "use_consistency_lora": false,
+        "consistency_lora_strength": 0.45,
+        "manual_sigmas": "1.0, 0.978453, 0.954180, 0.926626, 0.895080, 0.845148, 0.704534, 0.414568, 0.150000, 0",
+        "timeout_sec": 300
+      },
+      "moss": {
+        "type": "moss",
+        "unet_name": "moss_image_sft_int8_convrot.safetensors",
+        "clip_name": "qwen3.5_9b_w4a8_gptq.safetensors",
+        "vae_name": "flux2-vae_small.safetensors",
+        "steps": 25,
+        "cfg": 3.0,
+        "sampler_name": "er_sde",
+        "scheduler": "simple",
+        "timeout_sec": 300
+      }
+    },
+    "video_presets": {
+      "minimax_h3": {
+        "type": "minimax_h3",
+        "unet_name": "minimax_h3_hybrid_fl2va_ref2va_b25-49-int8.safetensors",
+        "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "video_vae_name": "minimax_h3_video_vae_int8_convrot.safetensors",
+        "audio_vae_name": "minimax_h3_audio_vae_fp32.safetensors",
+        "dmad_lora_name": "minimax_h3_dmad_full_dareties_v4_step600_comfy_fro.safetensors",
+        "dmad_lora_strength": 0.8,
+        "megapixels": 0.5,
+        "steps": 12,
+        "timeout_sec": 900
+      }
+    }
+  },
+  "resources": {
+    "min_ram_gib_comfy_image": 4.0,
+    "min_ram_gib_comfy_video": 5.0,
+    "min_ram_gib_shot_guard": 3.5,
+    "min_vram_mib_vlm_vision": 10000,
+    "min_vram_mib_vlm_text": 8000,
+    "min_vram_mib_comfy": 11000,
+    "allow_kill_external_vlm": true,
+    "allow_kill_external_comfy": false
+  }
+}

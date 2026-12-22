@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Film Studio · AI 创作工坊套件</title>
+  <link rel="stylesheet" href="/static/app.css?v=10" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <span class="brand-title">Film Studio</span>
+        <button id="btn-theme" class="secondary small-btn" type="button">深色主题</button>
+      </div>
+
+      <nav class="studio-nav" aria-label="工坊切换">
+        <button class="studio-nav-btn" data-studio="image_studio" type="button">🎨 自由生图 / 融合</button>
+        <button class="studio-nav-btn" data-studio="library" type="button">🗂️ 共享素材库</button>
+        <button class="studio-nav-btn active" data-studio="film" type="button">🎬 影片与分镜工坊</button>
+      </nav>
+
+      <button id="btn-new-project" class="new-chat-btn" type="button">＋ 新建影片 / 分镜项目</button>
+
+      <div class="sidebar-section-head">
+        <span>影片项目列表</span>
+        <button id="btn-refresh" class="secondary small-btn" type="button">刷新</button>
+      </div>
+
+      <ul id="project-list" class="project-list"></ul>
+
+      <div class="sidebar-footer">
+        <div class="hw-mini">
+          <span id="sidebar-hw-dot" class="dot"></span>
+          <span id="sidebar-hw-text" class="muted">检测硬件与大脑模型...</span>
+        </div>
+        <div class="sidebar-actions">
+          <button id="btn-open-settings" class="secondary small-btn" type="button">模型与设置</button>
+          <button id="btn-toggle-logs" class="secondary small-btn" type="button">运行日志</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-canvas">
+      <!-- Studio 1: Standalone Image Studio -->
+      <section id="view-image-studio" class="studio-stage hidden"></section>
+
+      <!-- Studio 2: Shared Asset Library -->
+      <section id="view-library" class="studio-stage hidden"></section>
+
+      <!-- Studio 3: Film & Storyboard Welcome Composer -->
+      <section id="empty-state" class="welcome-stage">
+        <h1 class="welcome-title">今天想创作什么？</h1>
+        <p class="welcome-sub">支持出全片视频、仅出分镜画册、或纯大脑脚本与 H3 提示词；点击创建后自动开跑</p>
+
+        <div class="is-preset-pills" style="justify-content:center;margin-bottom:14px;">
+          <button type="button" class="choice-pill welcome-preset-pill active" data-wf="standard" data-dt="video">🎬 标准全流程成片</button>
+          <button type="button" class="choice-pill welcome-preset-pill" data-wf="h3_direct" data-dt="video">⚡ H3 极速直出</button>
+          <button type="button" class="choice-pill welcome-preset-pill" data-wf="standard" data-dt="keyframes">🖼️ 仅出分镜图画册</button>
+          <button type="button" class="choice-pill welcome-preset-pill" data-wf="standard" data-dt="prompts">📝 仅出剧本与提示词</button>
+        </div>
+
+        <div id="composer-dropzone" class="composer-card">
+          <textarea
+            id="new-prompt"
+            rows="4"
+            placeholder="写清人物造型、动作过程、运镜角度与环境光线，可上传本地参考图或直接从共享素材库选取..."
+          ></textarea>
+
+          <div id="new-refs-preview" class="refs-strip"></div>
+
+          <div class="composer-toolbar">
+            <div class="composer-left">
+              <label class="upload-trigger" for="new-refs">＋ 上传参考图</label>
+              <input id="new-refs" type="file" accept="image/*" multiple class="hidden" />
+              <button id="btn-pick-lib-for-film" class="upload-trigger" type="button">🗂️ 从素材库选取</button>
+              <select id="new-workflow-mode" class="pill-select" title="选择制片工作模式">
+                <option value="standard">标准导演（定妆+首帧+接力）</option>
+                <option value="ref_only">方案A：纯 Ref2V 免首帧</option>
+                <option value="h3_direct">方案B：H3 极速直出（定妆锚定+免首帧）</option>
+              </select>
+              <select id="new-delivery-target" class="pill-select" title="选择交付终点">
+                <option value="video">交付：完整视频</option>
+                <option value="keyframes">交付：仅分镜图画册</option>
+                <option value="prompts">交付：仅剧本与 H3 提示词</option>
+                <option value="assets">交付：仅角色与场景定妆图</option>
+              </select>
+              <select id="new-mode" class="pill-select" title="选择人工审核方式">
+                <option value="interactive">交互导演确认（闸门）</option>
+                <option value="auto">全自动托管</option>
+              </select>
+            </div>
+            <button id="btn-create" type="button">创建并开始 ↑</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Film Project Workspace -->
+      <div id="project-view" class="project-stage hidden">
+        <section class="panel">
+          <div class="project-header">
+            <div>
+              <h2 id="proj-title">-</h2>
+              <div id="proj-meta" class="muted small">-</div>
+            </div>
+            <div class="header-controls">
+              <select id="proj-workflow-mode" class="pill-select" title="切换工作模式">
+                <option value="standard">流程：标准导演</option>
+                <option value="ref_only">流程：纯Ref2V免首帧</option>
+                <option value="h3_direct">流程：H3极速直出</option>
+              </select>
+              <select id="proj-delivery-target" class="pill-select" title="切换交付终点（可从仅出图/仅提示词升级到出视频）">
+                <option value="video">交付：完整视频</option>
+                <option value="keyframes">交付：仅分镜图画册</option>
+                <option value="prompts">交付：仅剧本与提示词</option>
+                <option value="assets">交付：仅定妆资产</option>
+              </select>
+              <button id="btn-toggle-copilot" class="secondary" type="button">🧠 AI 导演副手</button>
+              <button id="btn-run" type="button">启动 / 断点续跑</button>
+            </div>
+          </div>
+
+          <div id="rollback-bar" class="rollback-bar hidden">
+            <span class="small muted">随时重改：</span>
+            <select id="rollback-stage-select">
+              <option value="PHASE_A_INTENT">回退至：意图分析</option>
+              <option value="PHASE_A_PLAN">回退至：规划与剧本</option>
+              <option value="PHASE_B_ASSETS">回退至：资产定妆</option>
+              <option value="PHASE_C_SCRIPT_SHOTS">回退至：分镜拆解</option>
+              <option value="PHASE_B_KEYFRAMES">回退至：首帧融合</option>
+              <option value="PHASE_D_RENDER">回退至：H3 视频渲染</option>
+              <option value="PHASE_E_ASSEMBLE">回退至：成片合成</option>
+            </select>
+            <input id="rollback-reason-input" type="text" placeholder="可选：写明本次回退修改要求（供下一步模型执行）" />
+            <button id="btn-rollback-rerun" class="secondary small-btn" type="button">回退并重跑</button>
+            <button id="btn-rollback-only" class="secondary small-btn" type="button">仅回退状态</button>
+          </div>
+
+          <div id="proj-banner" class="proj-banner hidden"></div>
+          <div id="stepper" class="stepper"></div>
+        </section>
+
+        <nav class="tabs">
+          <button class="tab active" data-tab="spec" type="button">1. 规格与剧本</button>
+          <button class="tab" data-tab="assets" type="button">2. 角色与场景定妆</button>
+          <button class="tab" data-tab="shots" type="button">3. 分镜与提示词精修</button>
+          <button class="tab" data-tab="final" type="button">4. 成片预览与导出</button>
+        </nav>
+
+        <section id="tab-spec" class="tab-panel"></section>
+        <section id="tab-assets" class="tab-panel hidden"></section>
+        <section id="tab-shots" class="tab-panel hidden"></section>
+        <section id="tab-final" class="tab-panel hidden"></section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Sticky Gate Action Bar -->
+  <div id="gate-bar" class="gate-bar hidden">
+    <div class="panel-head" style="margin-bottom: 0;">
+      <strong id="gate-bar-title">等待导演审核</strong>
+      <span class="small muted">可直接在上方表格改好规格/剧本/分镜后点击批准</span>
+    </div>
+    <div class="gate-bar-row">
+      <input id="gate-feedback" type="text" placeholder="输入导演修改意见（驳回重跑时会注入下一轮；批准时也可附注）" />
+      <select id="rollback-target">
+        <option value="PHASE_A_INTENT">回滚至 意图分析</option>
+        <option value="PHASE_A_PLAN">回滚至 规划与剧本</option>
+        <option value="PHASE_B_ASSETS">回滚至 资产定妆</option>
+        <option value="PHASE_C_SCRIPT_SHOTS">回滚至 分镜拆解</option>
+        <option value="PHASE_B_KEYFRAMES">回滚至 首帧融合</option>
+      </select>
+      <button id="btn-reject" class="danger" type="button">驳回并重跑</button>
+      <button id="btn-approve" class="success" type="button">批准闸门并继续</button>
+    </div>
+  </div>
+
+  <!-- Shared Library Picker Modal -->
+  <div id="library-picker-modal" class="modal-backdrop hidden">
+    <div class="modal-card wide">
+      <div class="panel-head">
+        <h2>从共享素材库选取参考图</h2>
+        <button id="btn-close-lib-picker" class="secondary small-btn" type="button">关闭</button>
+      </div>
+      <div id="lib-picker-filters" class="filter-pills"></div>
+      <div id="lib-picker-grid" class="picker-grid"></div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="panel-head">
+        <h2>大脑模型与硬件配置（<span id="vlm-mode-badge">本地</span>）</h2>
+        <button id="btn-close-settings" class="secondary small-btn" type="button">关闭</button>
+      </div>
+      <div id="resource-bar" class="resource-pills">加载硬件状态...</div>
+      <div id="backend-summary" class="muted small" style="margin-bottom: 12px;">加载后端配置...</div>
+
+      <label class="field-label">预设模式</label>
+      <select id="vlm-preset">
+        <option value="local">local · 本地 VLM (llama-server)</option>
+        <option value="remote_openai">remote_openai · 外部 OpenAI 兼容 API</option>
+      </select>
+      <label class="field-label">Base URL</label>
+      <input id="vlm-base-url" type="text" placeholder="http://127.0.0.1:11435/v1" />
+      <label class="field-label">Model 名称</label>
+      <input id="vlm-model" type="text" placeholder="local-vlm / grok-4.7 / gpt-4o" />
+      <label class="field-label">API Key（外部必填，本地留空）</label>
+      <input id="vlm-api-key" type="password" placeholder="留空保留已保存密钥" />
+
+      <div class="form-grid" style="margin-top: 6px;">
+        <div>
+          <label class="field-label">JSON 模式</label>
+          <select id="vlm-rf-mode">
+            <option value="json_schema">json_schema</option>
+            <option value="json_object">json_object</option>
+            <option value="prompt">prompt</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label">采样温度</label>
+          <input id="vlm-temp" type="number" step="0.05" min="0" max="2" placeholder="0.55" />
+        </div>
+        <div>
+          <label class="field-label">H3 极速单段上限 (秒，5~15)</label>
+          <input id="vlm-max-direct-sec" type="number" min="5" max="15" step="1" placeholder="10" />
+        </div>
+      </div>
+
+      <label class="row small" style="margin-top: 10px;">
+        <input id="vlm-vision" type="checkbox" style="width: auto;" checked />
+        <span>启用多模态看图 (supports_vision)</span>
+      </label>
+      <label class="row small" style="margin-top: 6px;">
+        <input id="vlm-thinking" type="checkbox" style="width: auto;" />
+        <span>启用思考链 (enable_thinking)</span>
+      </label>
+      <label class="row small" style="margin-top: 6px;">
+        <input id="vlm-direct-short" type="checkbox" style="width: auto;" checked />
+        <span>短片(&le;25s) 1步直出剧本，减少多层改写偏题</span>
+      </label>
+      <label class="row small" style="margin-top: 6px;">
+        <input id="vlm-director-memory" type="checkbox" style="width: auto;" checked />
+        <span>启用项目全程导演记忆上下文（偏好/纠偏跨阶段延续）</span>
+      </label>
+      <label class="row small" style="margin-top: 6px;">
+        <input id="vlm-keyframe-qa" type="checkbox" style="width: auto;" checked />
+        <span>外接视觉大脑自动质检分镜首帧（不合格自动修正重绘）</span>
+      </label>
+      <label class="row small" style="margin-top: 6px;">
+        <input id="vlm-tail-continuity" type="checkbox" style="width: auto;" checked />
+        <span>外接视觉大脑看尾帧微调下一镜 H3 起势（提升连戏一致性）</span>
+      </label>
+      <label class="row small" style="margin-top: 6px;">
+        <input id="vlm-clip-qa" type="checkbox" style="width: auto;" checked />
+        <span>外接视觉大脑自动评分质检渲染视频段（多帧抽帧核查）</span>
+      </label>
+      <label class="row small" style="margin-top: 6px;">
+        <input id="vlm-image-studio-qa" type="checkbox" style="width: auto;" checked />
+        <span>外接视觉大脑自动评分质检独立生图工坊成品</span>
+      </label>
+
+      <div class="row">
+        <button id="btn-save-vlm" type="button">保存并生效</button>
+        <button id="btn-test-vlm" class="secondary" type="button">测试连通性</button>
+      </div>
+      <div id="vlm-test-status" class="muted small" style="margin-top: 8px;"></div>
+    </div>
+  </div>
+
+  <!-- Collapsible SSE Log Drawer -->
+  <div id="log-drawer" class="log-drawer hidden">
+    <div class="panel-head" style="margin-bottom: 0;">
+      <strong>实时运行日志（<span id="sse-status">未连接</span>）</strong>
+      <button id="btn-close-logs" class="secondary small-btn" type="button">收起</button>
+    </div>
+    <pre id="sse-log"></pre>
+  </div>
+
+  <!-- AI Director Copilot Slide-Over Drawer -->
+  <aside id="copilot-drawer" class="copilot-drawer hidden">
+    <div class="copilot-head">
+      <div>
+        <strong>🧠 AI 导演副手</strong>
+        <div class="muted small">全程上下文 · 多轮对话 · 批量改稿与记忆</div>
+      </div>
+      <div class="row" style="margin-top:0;gap:6px;">
+        <button id="btn-clear-copilot" class="secondary small-btn" type="button">清空对话</button>
+        <button id="btn-close-copilot" class="secondary small-btn" type="button">关闭</button>
+      </div>
+    </div>
+
+    <details id="copilot-memory-box" class="copilot-memory-box">
+      <summary>已记住的导演偏好与连续性记录（点击查看 / 删除）</summary>
+      <div id="copilot-memory-chips" class="copilot-memory-chips"></div>
+    </details>
+
+    <div id="copilot-messages" class="copilot-messages"></div>
+
+    <div class="copilot-footer">
+      <div class="copilot-quick-row">
+        <button type="button" class="choice-pill copilot-quick-btn" data-msg="请帮我检查当前分镜的动作、运镜与接力连贯性，如有不顺的地方直接帮我微调。">检查分镜连贯性</button>
+        <button type="button" class="choice-pill copilot-quick-btn" data-msg="把全片镜头的运镜与节奏改得更紧凑干脆，去掉拖沓停顿并重编英文 H3。">节奏改紧凑</button>
+        <button type="button" class="choice-pill copilot-quick-btn" data-msg="记住一条规则：后续所有人物镜头都尽量保持中景平视，避免特写大头照和抽象情绪词。">记住中景平视偏好</button>
+      </div>
+      <div class="copilot-input-row">
+        <textarea id="copilot-input" rows="3" placeholder="向副手下指令，如：把第2镜改为右手抬杯微笑并缓推近景 / 记住以后都用暖色侧逆光...（Ctrl+Enter 发送）"></textarea>
+        <button id="btn-copilot-send" type="button">发送指令</button>
+      </div>
+    </div>
+  </aside>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="/static/library.js?v=9"></script>
+  <script src="/static/image_studio.js?v=10"></script>
+  <script src="/static/app.js?v=14"></script>
+</body>
+</html>

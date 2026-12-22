@@ -1,0 +1,42 @@
+# Local config & secrets (never commit)
+config.json
+.env
+.env.*
+
+# Runtime generated data & media outputs (kept isolated outside repo in ../data/)
+output/
+data/
+logs/
+*.log
+*.mp4
+*.mkv
+*.mov
+*.avi
+*.wav
+*.mp3
+*.png
+*.jpg
+*.jpeg
+*.webp
+
+# Keep curated showcase visuals for public README
+!docs/showcase/*.png
+!docs/showcase/*.gif
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# IDE & OS temporary files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak

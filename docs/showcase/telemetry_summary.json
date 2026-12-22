@@ -1,0 +1,238 @@
+{
+  "projects": [
+    {
+      "project_id": "20261123-203129-e6dcaf",
+      "label": "Run 1 · auto / h3_direct（复用资产）",
+      "report": {
+        "clips_stitched": 3,
+        "total_duration_sec": 30.38,
+        "resolution": "960x544",
+        "loudnorm": true,
+        "subtitle_count": 0
+      },
+      "rollbacks": 0,
+      "tool_totals_ms": {
+        "analyze_user_intent": 29797,
+        "plan_production_tasks": 41727,
+        "write_script_and_bibles": 85999,
+        "generate_character_assets": 7,
+        "generate_scene_assets": 6,
+        "inspect_visual_asset": 1,
+        "split_storyboard_shots": 63784,
+        "compose_shot_keyframe": 3,
+        "render_h3_shot": 423729,
+        "assemble_final_film": 4879
+      },
+      "tool_calls": {
+        "analyze_user_intent": 1,
+        "plan_production_tasks": 1,
+        "write_script_and_bibles": 1,
+        "generate_character_assets": 1,
+        "generate_scene_assets": 1,
+        "inspect_visual_asset": 1,
+        "split_storyboard_shots": 1,
+        "compose_shot_keyframe": 1,
+        "render_h3_shot": 1,
+        "assemble_final_film": 1
+      },
+      "render_sec": 423.7,
+      "assemble_sec": 4.9,
+      "asset_qa": [],
+      "clip_qa": []
+    },
+    {
+      "project_id": "20261123-211451-3900aa",
+      "label": "Run 2 · interactive / h3_direct（含字幕）",
+      "report": {
+        "clips_stitched": 3,
+        "total_duration_sec": 30.38,
+        "resolution": "960x544",
+        "loudnorm": true,
+        "subtitle_count": 2
+      },
+      "rollbacks": 0,
+      "tool_totals_ms": {
+        "analyze_user_intent": 24843,
+        "plan_production_tasks": 41576,
+        "write_script_and_bibles": 67887,
+        "generate_character_assets": 43167,
+        "generate_scene_assets": 17098,
+        "inspect_visual_asset": 212565,
+        "split_storyboard_shots": 163626,
+        "compose_shot_keyframe": 4,
+        "render_h3_shot": 441262,
+        "assemble_final_film": 5090
+      },
+      "tool_calls": {
+        "analyze_user_intent": 1,
+        "plan_production_tasks": 1,
+        "write_script_and_bibles": 1,
+        "generate_character_assets": 2,
+        "generate_scene_assets": 1,
+        "inspect_visual_asset": 1,
+        "split_storyboard_shots": 1,
+        "compose_shot_keyframe": 1,
+        "render_h3_shot": 1,
+        "assemble_final_film": 1
+      },
+      "render_sec": 441.3,
+      "assemble_sec": 5.1,
+      "asset_qa": [
+        {
+          "kind": "character",
+          "asset_id": "char_01",
+          "passed": true,
+          "score": 7
+        },
+        {
+          "kind": "scene",
+          "asset_id": "scene_01",
+          "passed": true,
+          "score": 8,
+          "has_unwanted_people": false
+        },
+        {
+          "kind": "scene",
+          "asset_id": "scene_02",
+          "passed": true,
+          "score": 8,
+          "has_unwanted_people": false
+        }
+      ],
+      "clip_qa": []
+    },
+    {
+      "project_id": "20261123-235635-99080a",
+      "label": "Run 3 · interactive / h3_direct（含道具与成片 QA）",
+      "report": {
+        "clips_stitched": 3,
+        "total_duration_sec": 30.38,
+        "resolution": "960x544",
+        "loudnorm": true,
+        "subtitle_count": 0
+      },
+      "rollbacks": 2,
+      "tool_totals_ms": {
+        "analyze_user_intent": 37055,
+        "plan_production_tasks": 35023,
+        "write_script_and_bibles": 81390,
+        "generate_character_assets": 39232,
+        "generate_scene_assets": 26444,
+        "generate_prop_assets": 32790,
+        "inspect_visual_asset": 313824,
+        "split_storyboard_shots": 119400,
+        "compose_shot_keyframe": 4,
+        "render_h3_shot": 677912,
+        "assemble_final_film": 5137
+      },
+      "tool_calls": {
+        "analyze_user_intent": 1,
+        "plan_production_tasks": 1,
+        "write_script_and_bibles": 1,
+        "generate_character_assets": 3,
+        "generate_scene_assets": 4,
+        "generate_prop_assets": 3,
+        "inspect_visual_asset": 4,
+        "split_storyboard_shots": 1,
+        "compose_shot_keyframe": 1,
+        "render_h3_shot": 1,
+        "assemble_final_film": 1
+      },
+      "render_sec": 677.9,
+      "assemble_sec": 5.1,
+      "asset_qa": [
+        {
+          "kind": "character",
+          "asset_id": "char_01",
+          "passed": true,
+          "score": 8
+        },
+        {
+          "kind": "character",
+          "asset_id": "char_02",
+          "passed": true,
+          "score": 8
+        },
+        {
+          "kind": "scene",
+          "asset_id": "scene_01",
+          "passed": true,
+          "score": 7,
+          "has_unwanted_people": false
+        },
+        {
+          "kind": "scene",
+          "asset_id": "scene_02",
+          "passed": true,
+          "score": 8,
+          "has_unwanted_people": false
+        },
+        {
+          "kind": "prop",
+          "asset_id": "prop_01",
+          "passed": false,
+          "score": 80,
+          "has_unwanted_people": false
+        },
+        {
+          "kind": "prop",
+          "asset_id": "prop_01",
+          "passed": false,
+          "score": 76,
+          "has_unwanted_people": false
+        },
+        {
+          "kind": "prop",
+          "asset_id": "prop_01",
+          "passed": true,
+          "score": 90,
+          "has_unwanted_people": false
+        },
+        {
+          "kind": "scene",
+          "asset_id": "scene_01",
+          "passed": true,
+          "score": 8,
+          "has_unwanted_people": false
+        }
+      ],
+      "clip_qa": [
+        {
+          "shot_id": 1,
+          "score": 5,
+          "passed": false,
+          "issues": [
+            "三帧中鸡蛋始终完整握在右手，未见敲开、蛋液落入热锅及蛋白边缘起泡",
+            "落幅母亲仍低头看锅与蛋，视线未落到儿子脸上，灶火也未明显调小",
+            "儿子仅由背身站立切到落座，未见右手背揉右眼与拉椅过程，深蓝校服外套搭在前景另椅而非其所坐椅背"
+          ],
+          "fix_hint_zh": "重抽时前五秒特写跟右手完成敲蛋、蛋液入锅起泡并微眯避烟；五秒后切固定中景，儿子拖步入画用右手背揉眼、拉椅坐下且外套搭在他的椅背，落幅母亲肩线放平、眉心松开、看向儿子，同时把火旋小。"
+        },
+        {
+          "shot_id": 2,
+          "score": 4,
+          "passed": false,
+          "issues": [
+            "起幅铁锅已空，煎蛋米饭不在左灶锅内，母亲已端着盛有食物的白盘与锅铲，未从锅中拨入白瓷盘",
+            "儿子全程未入画，未见其坐在右窗椅低头、眼睑下沉、右手持筷扒饭及筷尖磕盘沿",
+            "缺少把白瓷盘双手推到儿子面前的动作，前五秒也不是灶左桌右的固定近景",
+            "落幅便当盒虽扣盖且有深棕色皮筋，但皮筋交叉松垮、不像绕盒身两圈系牢，母亲手部虚化离框，指节未停在盒盖上再轻按"
+          ],
+          "fix_hint_zh": "前五秒锁灶左桌右近景：母用锅铲把锅中蛋饭拨进白瓷盘并推到低头静坐的儿子面前，儿子快扒、筷磕盘沿且不抬头；五秒切双手特写，把剩余蛋饭盛进有划痕的不锈钢盒，按紧盖后用深棕皮筋整齐绕两圈系牢，指节停半秒再轻按盒盖。"
+        },
+        {
+          "shot_id": 3,
+          "score": 6,
+          "passed": false,
+          "issues": [
+            "起幅书包已在儿子手中，挂钩空着，未见从挂钩取包再转身走向门；楼梯间已敞开，不是门缝冷光、再由他拉开木门",
+            "递盒只停在低头交接，儿子视线未从盒盖抬到母亲脸上并眨眼一次，也未见迈进楼道回头点头",
+            "落幅母亲侧脸对闭合门板，嘴微张、眼似闭，不是肩线下沉、嘴角微抬后呼气；镜头未从侧脸缓推并停在门板表面",
+            "便当盒未见深棕色皮筋绕两圈的连戏细节"
+          ],
+          "fix_hint_zh": "前五秒固定中景：儿子从左墙挂钩取下深蓝书包走向门，母亲双手把系好皮筋的便当盒递到他胸前，他接盒后视线抬到她脸上眨一次。五秒后跟他拉开木门进楼道回头点头，门合严冷光消失，再从母亲下沉肩线、嘴角微抬的侧脸缓推到门板并停住。"
+        }
+      ]
+    }
+  ]
+}
